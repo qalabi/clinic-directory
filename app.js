@@ -235,7 +235,8 @@ function homeView() {
     '<p>الإدراج مجاني. أكّد اسم عيادتك وأسعارك وبيانات التواصل، وسيتمكن المرضى القريبون منك من التواصل معك مباشرة. لن تظهر عيادتك قبل أن نراجع بياناتك ونتأكد منها معك.</p>' +
     '<button type="button" class="btn" data-go="#/join" data-fresh="1">أضف عيادتك مجانًا</button>' +
     callout('نسخة تجريبية', 'هذه نسخة عرض ببيانات وهمية. في الدليل الحقيقي لا تظهر العيادة إلا بعد أن تؤكد قائمة أسعارها وتوافق على الإدراج، وتُحذف العيادات التي لا ترد أو ترفض الإدراج.', 'warn') +
-    '<p class="closing">دليل تجريبي أُعدّ للمراجعة. لا توجد بيانات عيادات حقيقية، ولا يُرسل أو يُحجز شيء من هذه الصفحة.</p>';
+    '<p class="closing">دليل تجريبي أُعدّ للمراجعة. لا توجد بيانات عيادات حقيقية، ولا يُرسل أو يُحجز شيء من هذه الصفحة.</p>' +
+    '<p class="closing">للتواصل: <a href="mailto:contact@example.invalid" dir="ltr">contact@example.invalid</a></p>';
 }
 
 function clinicView(clinic) {
@@ -280,7 +281,8 @@ function clinicView(clinic) {
         ? callout('طلب الحجز جاهز', service + ' في ' + clinic.name + '، ' + booking.day + ' الساعة ' + booking.time + '. في الموقع الحقيقي يذهب الطلب إلى العيادة مباشرة وتؤكده عبر واتساب أو البريد. نسخة تجريبية: لم يُرسل شيء.')
         : '<button type="button" class="btn" data-book="1">اطلب موعدًا</button>') +
     '</div>' +
-    '<p class="closing">صفحة عيادة تجريبية. كل البيانات وهمية، ولا يُرسل أو يُحجز شيء.</p>';
+    '<p class="closing">صفحة عيادة تجريبية. كل البيانات وهمية، ولا يُرسل أو يُحجز شيء.</p>' +
+    '<p class="closing">للتواصل: <a href="mailto:contact@example.invalid" dir="ltr">contact@example.invalid</a></p>';
 }
 
 function joinMissing(form) {
@@ -324,7 +326,8 @@ function joinView() {
       ? callout('ما زال مطلوبًا', missing.join('، ') + '.', 'warn')
       : '') +
     '<button type="button" class="btn" data-submit-join="1">أرسل بيانات عيادتي</button>' +
-    '<p class="closing">نموذج تجريبي: لا يُحفظ أو يُرسل شيء من هذه الصفحة.</p>';
+    '<p class="closing">نموذج تجريبي: لا يُحفظ أو يُرسل شيء من هذه الصفحة.</p>' +
+    '<p class="closing">للتواصل: <a href="mailto:contact@example.invalid" dir="ltr">contact@example.invalid</a></p>';
 }
 
 function thanksView() {
