@@ -1,7 +1,7 @@
 /* Service worker: cache the app shell so the directory opens without a connection.
  * Bump CACHE when any shell file changes. */
 
-var CACHE = 'clinic-directory-cairo-v2';
+var CACHE = 'clinic-directory-cairo-v3';
 var SHELL = [
   './',
   './index.html',
