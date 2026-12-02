@@ -1,7 +1,10 @@
-/* Clinic directory demo — standalone static site.
+/* دليل العيادات — القاهرة — موقع ثابت بدون أدوات بناء.
  *
  * No build step and no dependencies: open index.html or serve the folder.
  * Routes are hash based:  #/  |  #/clinic/<slug>  |  #/join  |  #/thanks
+ *
+ * بيانات تجريبية فقط: كل العيادات والأسعار وأرقام الهاتف أدناه نماذج وهمية.
+ * لا تُضاف أي عيادة حقيقية إلى هذا الملف إلا بعد موافقة العيادة على الإدراج.
  *
  * FORM SUBMISSIONS
  * The join form validates in the browser and then shows a confirmation.
@@ -11,99 +14,126 @@
  * that writes to a Sheet and emails you). The rest of the form needs no change.
  */
 
-var AREAS = ['Soho', 'Kensington', 'Camden', 'Greenwich'];
+var AREAS = ['مدينة نصر', 'المعادي', 'التجمع الخامس', 'مصر الجديدة', 'شبرا'];
 
 var CLINICS = [
   {
-    slug: 'bright-smile',
-    name: 'Bright Smile Dental',
-    type: 'Dental clinic',
-    blurb: 'General and cosmetic dentistry, evening appointments.',
+    slug: 'el-nour-dental',
+    name: 'عيادة النور للأسنان',
+    type: 'أسنان',
+    blurb: 'حشو وتجميل أسنان ومواعيد مسائية.',
     prices: [
-      { service: 'Check-up and consultation', price: '£55' },
-      { service: 'Hygiene clean', price: '£75' },
-      { service: 'White filling', price: 'from £90' },
-      { service: 'Teeth whitening', price: 'from £250' }
+      { service: 'كشف واستشارة', price: '200 ج.م' },
+      { service: 'تنظيف الجير', price: '400 ج.م' },
+      { service: 'حشو تجميلي', price: 'من 600 ج.م' },
+      { service: 'تبييض أسنان', price: 'من 2500 ج.م' }
     ],
-    address: '18 Frith Street, Soho, London',
-    phone: '+44 20 7946 0001',
-    email: 'brightsmile@example.com',
-    whatsapp: '+44 7700 900101',
-    distances: { Soho: 0.8, Kensington: 3.4, Camden: 2.6, Greenwich: 8.9 },
+    address: '12 شارع عباس العقاد، مدينة نصر، القاهرة',
+    phone: '+20 100 000 0001',
+    email: 'elnour@example.com',
+    whatsapp: '+20 100 000 0011',
+    distances: { 'مدينة نصر': 0.8, 'المعادي': 9.4, 'التجمع الخامس': 14.2, 'مصر الجديدة': 4.6, 'شبرا': 11.8 },
     claimed: true
   },
   {
-    slug: 'city-skin',
-    name: 'City Skin Clinic',
-    type: 'Dermatology',
-    blurb: 'Skin health checks and medical dermatology.',
+    slug: 'cairo-skin',
+    name: 'مركز القاهرة للجلدية',
+    type: 'جلدية',
+    blurb: 'فحوصات جلد وتجميل غير جراحي.',
     prices: [
-      { service: 'Dermatologist consultation', price: '£120' },
-      { service: 'Mole check', price: '£95' },
-      { service: 'Chemical peel', price: '£110' }
+      { service: 'استشارة جلدية', price: '350 ج.م' },
+      { service: 'فحص شامة', price: '250 ج.م' },
+      { service: 'تقشير كيميائي', price: '900 ج.م' }
     ],
-    address: '42 Goodge Street, Fitzrovia, London',
-    phone: '+44 20 7946 0002',
-    email: 'cityskin@example.com',
-    whatsapp: '+44 7700 900102',
-    distances: { Soho: 1.6, Kensington: 2.1, Camden: 3.9, Greenwich: 10.2 },
+    address: '8 شارع 9، المعادي، القاهرة',
+    phone: '+20 101 000 0002',
+    email: 'cairoskin@example.com',
+    whatsapp: '+20 101 000 0012',
+    distances: { 'مدينة نصر': 10.1, 'المعادي': 1.1, 'التجمع الخامس': 12.6, 'مصر الجديدة': 12.4, 'شبرا': 18.2 },
     claimed: true
   },
   {
-    slug: 'movewell',
-    name: 'MoveWell Physiotherapy',
-    type: 'Physiotherapy',
-    blurb: 'Sports injuries, rehab and massage therapy.',
+    slug: 'haraka-physio',
+    name: 'مركز الحركة للعلاج الطبيعي',
+    type: 'علاج طبيعي',
+    blurb: 'إصابات الملاعب وإعادة التأهيل.',
     prices: [
-      { service: 'Initial assessment', price: '£65' },
-      { service: 'Follow-up session', price: '£52' },
-      { service: 'Sports massage', price: '£48' }
+      { service: 'تقييم أول', price: '300 ج.م' },
+      { service: 'جلسة متابعة', price: '250 ج.م' },
+      { service: 'مساج علاجي', price: '200 ج.م' }
     ],
-    address: '7 Kensington Church Street, London',
-    phone: '+44 20 7946 0003',
-    email: 'movewell@example.com',
-    whatsapp: '+44 7700 900103',
-    distances: { Soho: 2.4, Kensington: 1.2, Camden: 4.7, Greenwich: 9.5 },
+    address: 'شارع التسعين الشمالي، التجمع الخامس، القاهرة',
+    phone: '+20 102 000 0003',
+    email: 'haraka@example.com',
+    whatsapp: '+20 102 000 0013',
+    distances: { 'مدينة نصر': 13.4, 'المعادي': 12.9, 'التجمع الخامس': 1.6, 'مصر الجديدة': 15.8, 'شبرا': 24.1 },
     claimed: false
   },
   {
-    slug: 'clearview',
-    name: 'ClearView Eye Care',
-    type: 'Optometry',
-    blurb: 'Eye tests, lenses and children\u2019s vision care.',
+    slug: 'clear-vision',
+    name: 'مركز الإبصار للعيون',
+    type: 'عيون',
+    blurb: 'فحص نظر وعدسات لاصقة ومتابعة نظر الأطفال.',
     prices: [
-      { service: 'Eye test', price: '£35' },
-      { service: 'Contact lens fitting', price: '£55' }
+      { service: 'فحص نظر', price: '150 ج.م' },
+      { service: 'تركيب عدسات لاصقة', price: '300 ج.م' }
     ],
-    address: '15 Camden High Street, London',
-    phone: '+44 20 7946 0004',
-    email: 'clearview@example.com',
-    whatsapp: '+44 7700 900104',
-    distances: { Soho: 3.1, Kensington: 4.8, Camden: 1.5, Greenwich: 7.3 },
+    address: '45 شارع الحجاز، مصر الجديدة، القاهرة',
+    phone: '+20 106 000 0004',
+    email: 'clearvision@example.com',
+    whatsapp: '+20 106 000 0014',
+    distances: { 'مدينة نصر': 5.2, 'المعادي': 13.8, 'التجمع الخامس': 17.4, 'مصر الجديدة': 1.3, 'شبرا': 9.7 },
     claimed: false
   },
   {
-    slug: 'green-park',
-    name: 'Green Park Family Practice',
-    type: 'Private GP',
-    blurb: 'Same-day GP appointments and travel health.',
+    slug: 'family-care',
+    name: 'عيادة الأسرة',
+    type: 'طب أسرة',
+    blurb: 'مواعيد باطنة في نفس اليوم وتطعيمات السفر.',
     prices: [
-      { service: 'GP consultation', price: '£89' },
-      { service: 'Blood test panel', price: '£70' },
-      { service: 'Travel vaccination', price: '£45' }
+      { service: 'استشارة باطنة', price: '250 ج.م' },
+      { service: 'تحاليل دم شاملة', price: '400 ج.م' },
+      { service: 'تطعيم سفر', price: '300 ج.م' }
     ],
-    address: '3 Greenwich South Street, London',
-    phone: '+44 20 7946 0005',
-    email: 'greenpark@example.com',
-    whatsapp: '+44 7700 900105',
-    distances: { Soho: 5.6, Kensington: 6.2, Camden: 3.1, Greenwich: 2.4 },
+    address: '3 شارع شبرا الرئيسي، شبرا، القاهرة',
+    phone: '+20 111 000 0005',
+    email: 'familycare@example.com',
+    whatsapp: '+20 111 000 0015',
+    distances: { 'مدينة نصر': 11.6, 'المعادي': 17.3, 'التجمع الخامس': 23.8, 'مصر الجديدة': 9.4, 'شبرا': 0.9 },
     claimed: true
+  },
+  {
+    slug: 'kids-care',
+    name: 'عيادة الأطفال',
+    type: 'أطفال',
+    blurb: 'متابعة نمو وتطعيمات ومواعيد مسائية.',
+    prices: [
+      { service: 'كشف أطفال', price: '200 ج.م' },
+      { service: 'متابعة نمو', price: '150 ج.م' },
+      { service: 'تطعيم', price: '100 ج.م' }
+    ],
+    address: '22 شارع مصطفى النحاس، مدينة نصر، القاهرة',
+    phone: '+20 106 000 0006',
+    email: 'kidscare@example.com',
+    whatsapp: '+20 106 000 0016',
+    distances: { 'مدينة نصر': 2.1, 'المعادي': 8.7, 'التجمع الخامس': 13.1, 'مصر الجديدة': 3.4, 'شبرا': 12.9 },
+    claimed: false
   }
 ];
 
-var DAYS = ['Wednesday 2 Dec', 'Thursday 3 Dec', 'Friday 4 Dec'];
+function upcomingDays(count) {
+  var days = [];
+  var now = new Date();
+  var format = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+  for (var i = 1; i <= count; i += 1) {
+    days.push(format.format(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)));
+  }
+  return days;
+}
+
+var DAYS = upcomingDays(3);
 var TIMES = ['10:00', '12:30', '15:00', '17:30'];
-var CLINIC_TYPES = ['Dental', 'Dermatology', 'Physiotherapy', 'Optometry', 'GP / family doctor', 'Other'];
+var CLINIC_TYPES = ['أسنان', 'جلدية', 'علاج طبيعي', 'عيون', 'طب أسرة', 'أطفال', 'أخرى'];
 
 /* ---------- state ---------- */
 
@@ -136,7 +166,7 @@ function tel(value) { return String(value).replace(/[^0-9+]/g, ''); }
 
 function facts(items) {
   return '<dl class="facts">' + items.map(function (item) {
-    return '<div><dt>' + esc(item.label) + '</dt><dd>' + esc(item.value) + '</dd></div>';
+    return '<div><dt>' + esc(item.label) + '</dt><dd><bdi>' + esc(item.value) + '</bdi></dd></div>';
   }).join('') + '</dl>';
 }
 
@@ -179,32 +209,33 @@ function homeView() {
   var list = sortedClinics();
 
   return '' +
-    '<h1>Find a clinic near you</h1>' +
-    '<p class="fact">Demo with sample data</p>' +
-    '<p class="lede">Pick your area and see clinics nearest first. Tap a clinic for its full price list, contact options and in-page booking. Every clinic, price and contact detail here is fictional sample data.</p>' +
-    '<img class="hero" src="directory-hero.jpg" alt="Illustrated city map with medical location pins, one highlighted" width="1200" height="800">' +
-    '<p class="caption">Illustrative image. The live site uses the visitor\u2019s location to sort clinics.</p>' +
-    '<h2>Your area</h2>' +
-    chips('Pick your area', AREAS, state.area, 'area') +
-    '<p class="caption">' + CLINICS.length + ' sample clinics, sorted by distance from ' + esc(state.area) + '.</p>' +
+    '<h1>اعثر على عيادة قريبة منك</h1>' +
+    '<p class="fact">القاهرة — بيانات تجريبية</p>' +
+    '<p class="lede">اختر منطقتك وشاهد أقرب العيادات أولًا. اضغط على أي عيادة لعرض قائمة الأسعار وطرق التواصل والحجز من داخل الصفحة.</p>' +
+    callout('بيانات تجريبية', 'كل العيادات والأسعار وأرقام الهاتف في هذه الصفحة نماذج وهمية للعرض فقط، وليست عيادات حقيقية. لا تُدرج أي عيادة حقيقية إلا بعد أن تؤكد بياناتها وتوافق على الإدراج.', 'warn') +
+    '<img class="hero" src="directory-hero.jpg" alt="خريطة توضيحية لمدينة عليها علامات مواقع طبية، إحداها مميزة" width="1200" height="800">' +
+    '<p class="caption">صورة توضيحية. في النسخة الحقيقية يرتّب الموقع العيادات حسب موقع الزائر.</p>' +
+    '<h2>منطقتك</h2>' +
+    chips('اختر منطقتك', AREAS, state.area, 'area') +
+    '<p class="caption">' + CLINICS.length + ' عيادات تجريبية، مرتبة حسب المسافة من ' + esc(state.area) + '.</p>' +
     '<div class="grid">' + list.map(function (clinic) {
       return '<div class="cell">' +
         '<button type="button" class="card" data-clinic="' + esc(clinic.slug) + '">' +
-        '<span class="trust' + (clinic.claimed ? ' is-verified' : '') + '">' + (clinic.claimed ? '\u2713 Verified listing' : 'From map data') + '</span>' +
+        '<span class="trust' + (clinic.claimed ? ' is-verified' : '') + '">' + (clinic.claimed ? '\u2713 قائمة موثّقة' : 'بيانات تجريبية') + '</span>' +
         '<span class="card-type">' + esc(clinic.type) + '</span>' +
         '<span class="card-name">' + esc(clinic.name) + '</span>' +
-        '<span class="card-distance">' + km(clinic.distances[state.area]) + ' km from ' + esc(state.area) + '</span>' +
+        '<span class="card-distance">' + km(clinic.distances[state.area]) + ' كم من ' + esc(state.area) + '</span>' +
         '<span class="card-price">' + esc(clinic.prices[0].service) + ' ' + esc(clinic.prices[0].price) + '</span>' +
         '</button>' +
-        '<button type="button" class="claim" lang="ar" dir="rtl" data-claim="' + esc(clinic.slug) + '">\u0627\u0645\u062a\u0644\u0643 \u0642\u0627\u0626\u0645\u062a\u0643 \u2014 \u0645\u062c\u0627\u0646\u064b\u0627</button>' +
+        '<button type="button" class="claim" data-claim="' + esc(clinic.slug) + '">امتلك قائمتك — مجانًا</button>' +
         '</div>';
     }).join('') + '</div>' +
-    '<p class="caption">\u0627\u0645\u062a\u0644\u0643 \u0642\u0627\u0626\u0645\u062a\u0643 \u2014 \u0645\u062c\u0627\u0646\u064b\u0627 means "own your listing, free". Listings come from public map data; a clinic that claims its listing confirms its details and prices, and is then marked as verified.</p>' +
-    '<h2>Own a clinic?</h2>' +
-    '<p>Listing is free. Claim your clinic, confirm your prices and contact details, and patients near you can contact you directly. If your clinic is already listed from map data, claim it and it is marked as verified.</p>' +
-    '<button type="button" class="btn" data-go="#/join" data-fresh="1">Add your clinic free</button>' +
-    callout('Demo only', 'All clinics, prices and contact details are fictional samples in reserved test ranges. On the live directory, a clinic appears only after it confirms its price list and agrees to be listed; unresponsive or declining clinics are removed.', 'warn') +
-    '<p class="closing">Sample directory prepared for review. No real clinic data, and nothing is sent or booked from this page.</p>';
+    '<p class="caption">«امتلك قائمتك — مجانًا» تعني أن العيادة تستطيع تأكيد بياناتها وأسعارها بنفسها، وبعدها تُعلَّم القائمة كموثّقة. في هذه النسخة التجريبية لا توجد عيادات حقيقية.</p>' +
+    '<h2>هل تملك عيادة؟</h2>' +
+    '<p>الإدراج مجاني. أكّد اسم عيادتك وأسعارك وبيانات التواصل، وسيتمكن المرضى القريبون منك من التواصل معك مباشرة. لن تظهر عيادتك قبل أن نراجع بياناتك ونتأكد منها معك.</p>' +
+    '<button type="button" class="btn" data-go="#/join" data-fresh="1">أضف عيادتك مجانًا</button>' +
+    callout('نسخة تجريبية', 'هذه نسخة عرض ببيانات وهمية. في الدليل الحقيقي لا تظهر العيادة إلا بعد أن تؤكد قائمة أسعارها وتوافق على الإدراج، وتُحذف العيادات التي لا ترد أو ترفض الإدراج.', 'warn') +
+    '<p class="closing">دليل تجريبي أُعدّ للمراجعة. لا توجد بيانات عيادات حقيقية، ولا يُرسل أو يُحجز شيء من هذه الصفحة.</p>';
 }
 
 function clinicView(clinic) {
@@ -214,50 +245,51 @@ function clinicView(clinic) {
     : clinic.prices[0].service;
 
   return '' +
-    '<button type="button" class="back" data-go="#/">\u2039 Back to all clinics</button>' +
-    '<p class="group-label">' + esc(clinic.type) + ' \u00b7 ' + km(clinic.distances[state.area]) + ' km from ' + esc(state.area) + '</p>' +
+    '<button type="button" class="back" data-go="#/">\u2192 كل العيادات</button>' +
+    '<p class="group-label">' + esc(clinic.type) + ' \u00b7 ' + km(clinic.distances[state.area]) + ' كم من ' + esc(state.area) + '</p>' +
     '<h1>' + esc(clinic.name) + '</h1>' +
+    '<p class="fact">بيانات تجريبية — عيادة نموذجية</p>' +
     '<p class="lede">' + esc(clinic.blurb) + '</p>' +
     facts([
-      { label: 'Address', value: clinic.address },
-      { label: 'Phone', value: clinic.phone },
-      { label: 'Email', value: clinic.email },
-      { label: 'WhatsApp', value: clinic.whatsapp }
+      { label: 'العنوان', value: clinic.address },
+      { label: 'الهاتف', value: clinic.phone },
+      { label: 'البريد الإلكتروني', value: clinic.email },
+      { label: 'واتساب', value: clinic.whatsapp }
     ]) +
-    callout(clinic.claimed ? 'Verified listing' : 'From public map data',
+    callout(clinic.claimed ? 'قائمة موثّقة (تجريبية)' : 'بيانات تجريبية',
       clinic.claimed
-        ? clinic.name + ' claimed this listing and confirmed its address, contact details and prices.'
-        : 'This listing was built from public map data. The clinic has not confirmed its details or prices yet.') +
-    '<button type="button" class="claim claim-wide" lang="ar" dir="rtl" data-claim="' + esc(clinic.slug) + '">\u0627\u0645\u062a\u0644\u0643 \u0642\u0627\u0626\u0645\u062a\u0643 \u2014 \u0645\u062c\u0627\u0646\u064b\u0627</button>' +
-    '<h2>Price list</h2>' +
+        ? clinic.name + ' أكّدت بياناتها وأسعارها في هذا النموذج التجريبي. في الدليل الحقيقي تُعلَّم القائمة كموثّقة بعد التأكيد فقط.'
+        : 'هذه القائمة نموذج تجريبي. لم تؤكد العيادة بياناتها أو أسعارها، وهي ليست عيادة حقيقية.') +
+    '<button type="button" class="claim claim-wide" data-claim="' + esc(clinic.slug) + '">امتلك قائمتك — مجانًا</button>' +
+    '<h2>قائمة الأسعار</h2>' +
     '<div class="rows">' + clinic.prices.map(function (price) {
       return '<div class="row"><span>' + esc(price.service) + '</span><span>' + esc(price.price) + '</span></div>';
     }).join('') + '</div>' +
-    '<p class="caption">Sample prices, confirmed by the clinic on the live directory.</p>' +
+    '<p class="caption">أسعار تجريبية بالجنيه المصري. في الدليل الحقيقي تؤكدها العيادة بنفسها.</p>' +
     '<div class="cta">' +
-      '<a class="btn secondary" href="mailto:' + esc(clinic.email) + '">Email</a>' +
-      '<a class="btn secondary" href="https://wa.me/' + esc(digits(clinic.whatsapp)) + '">WhatsApp</a>' +
-      '<a class="btn secondary" href="tel:' + esc(tel(clinic.phone)) + '">Call</a>' +
+      '<a class="btn secondary" href="mailto:' + esc(clinic.email) + '">بريد إلكتروني</a>' +
+      '<a class="btn secondary" href="https://wa.me/' + esc(digits(clinic.whatsapp)) + '">واتساب</a>' +
+      '<a class="btn secondary" href="tel:' + esc(tel(clinic.phone)) + '">اتصال</a>' +
     '</div>' +
-    '<h2>Book an appointment</h2>' +
+    '<h2>احجز موعدًا</h2>' +
     '<div class="booking">' +
-      chips('Service', clinic.prices.map(function (p) { return p.service; }), service, 'service') +
-      chips('Day', DAYS, booking.day, 'day') +
-      chips('Time', TIMES, booking.time, 'time') +
+      chips('الخدمة', clinic.prices.map(function (p) { return p.service; }), service, 'service') +
+      chips('اليوم', DAYS, booking.day, 'day') +
+      chips('الوقت', TIMES, booking.time, 'time') +
       (booking.sent
-        ? callout('Booking request ready', service + ' at ' + clinic.name + ', ' + booking.day + ' at ' + booking.time + '. On the live site this goes straight to the clinic, which confirms by WhatsApp or email. Demo only: nothing was sent.')
-        : '<button type="button" class="btn" data-book="1">Request booking</button>') +
+        ? callout('طلب الحجز جاهز', service + ' في ' + clinic.name + '، ' + booking.day + ' الساعة ' + booking.time + '. في الموقع الحقيقي يذهب الطلب إلى العيادة مباشرة وتؤكده عبر واتساب أو البريد. نسخة تجريبية: لم يُرسل شيء.')
+        : '<button type="button" class="btn" data-book="1">اطلب موعدًا</button>') +
     '</div>' +
-    '<p class="closing">Demo clinic page. All details are fictional samples; nothing is sent or booked.</p>';
+    '<p class="closing">صفحة عيادة تجريبية. كل البيانات وهمية، ولا يُرسل أو يُحجز شيء.</p>';
 }
 
 function joinMissing(form) {
   var missing = [];
-  if (!form.name.trim()) missing.push('clinic name');
-  if (!form.address.trim()) missing.push('address');
-  if (!form.phone.trim() && !form.email.trim() && !form.whatsapp.trim()) missing.push('at least one contact (phone, email or WhatsApp)');
-  if (!form.prices.trim()) missing.push('price list');
-  if (!form.consent) missing.push('consent to be listed');
+  if (!form.name.trim()) missing.push('اسم العيادة');
+  if (!form.address.trim()) missing.push('العنوان');
+  if (!form.phone.trim() && !form.email.trim() && !form.whatsapp.trim()) missing.push('وسيلة تواصل واحدة على الأقل (هاتف أو بريد أو واتساب)');
+  if (!form.prices.trim()) missing.push('قائمة الأسعار');
+  if (!form.consent) missing.push('الموافقة على الإدراج');
   return missing;
 }
 
@@ -266,33 +298,33 @@ function joinView() {
   var missing = joinMissing(form);
 
   return '' +
-    '<button type="button" class="back" data-go="#/">\u2039 Back to all clinics</button>' +
-    '<h1>Add your clinic, free</h1>' +
-    '<p class="fact">Takes about two minutes</p>' +
-    '<p class="lede">Patients find the nearest clinic first, with your prices and direct contact. Fill in your details and agree to be listed. Nothing appears until we confirm your details with you.</p>' +
+    '<button type="button" class="back" data-go="#/">\u2192 كل العيادات</button>' +
+    '<h1>أضف عيادتك مجانًا</h1>' +
+    '<p class="fact">يستغرق دقيقتين تقريبًا</p>' +
+    '<p class="lede">يبحث المرضى عن أقرب عيادة أولًا، مع أسعارك ووسيلة تواصل مباشرة. املأ بياناتك ووافق على الإدراج. لا يظهر شيء قبل أن نراجع بياناتك ونتأكد منها معك.</p>' +
     (state.claiming
-      ? callout('You are claiming an existing listing', state.claiming + ' is currently built from public map data. Check the details below, add your price list, and once we verify them the listing is marked as verified.')
+      ? callout('أنت تستلم قائمة موجودة', state.claiming + ' قائمة نموذجية في هذه النسخة التجريبية. راجع البيانات أدناه وأضف قائمة أسعارك، وبعد التحقق تُعلَّم القائمة كموثّقة.')
       : '') +
-    '<h2>Your clinic</h2>' +
+    '<h2>بيانات عيادتك</h2>' +
     '<form class="form" id="join-form" novalidate>' +
-      field('name', 'Clinic name', form.name, 'text', ' autocomplete="organization"') +
-      chips('Type', CLINIC_TYPES, form.type, 'type') +
-      field('address', 'Address', form.address, 'text', ' autocomplete="street-address"') +
-      field('phone', 'Phone', form.phone, 'tel', ' autocomplete="tel"') +
-      field('email', 'Email', form.email, 'email', ' autocomplete="email"') +
-      field('whatsapp', 'WhatsApp', form.whatsapp, 'tel', ' autocomplete="tel"') +
-      field('services', 'Services you offer', form.services, 'text') +
-      '<label class="field"><span>Price list (one service per line, e.g. Check-up 55)</span>' +
+      field('name', 'اسم العيادة', form.name, 'text', ' autocomplete="organization"') +
+      chips('النوع', CLINIC_TYPES, form.type, 'type') +
+      field('address', 'العنوان', form.address, 'text', ' autocomplete="street-address"') +
+      field('phone', 'الهاتف', form.phone, 'tel', ' autocomplete="tel" inputmode="tel"') +
+      field('email', 'البريد الإلكتروني', form.email, 'email', ' autocomplete="email"') +
+      field('whatsapp', 'واتساب', form.whatsapp, 'tel', ' autocomplete="tel" inputmode="tel"') +
+      field('services', 'الخدمات التي تقدمها', form.services, 'text') +
+      '<label class="field"><span>قائمة الأسعار (خدمة واحدة في كل سطر، مثال: كشف 200)</span>' +
         '<textarea name="prices" rows="5">' + esc(form.prices) + '</textarea></label>' +
     '</form>' +
-    '<h2>Consent</h2>' +
+    '<h2>الموافقة</h2>' +
     '<label class="consent"><input type="checkbox" name="consent"' + (form.consent ? ' checked' : '') + '>' +
-      '<span>I agree to list this clinic, with the address, contact details and prices above, on the directory. I can ask to be removed at any time.</span></label>' +
+      '<span>أوافق على إدراج هذه العيادة، بالعنوان وبيانات التواصل والأسعار أعلاه، في الدليل. ويمكنني طلب إزالتها في أي وقت.</span></label>' +
     (form.tried && missing.length
-      ? callout('Still needed', missing.join(', ') + '.', 'warn')
+      ? callout('ما زال مطلوبًا', missing.join('، ') + '.', 'warn')
       : '') +
-    '<button type="button" class="btn" data-submit-join="1">Submit my clinic</button>' +
-    '<p class="closing">Demo form: nothing is saved or sent from this page.</p>';
+    '<button type="button" class="btn" data-submit-join="1">أرسل بيانات عيادتي</button>' +
+    '<p class="closing">نموذج تجريبي: لا يُحفظ أو يُرسل شيء من هذه الصفحة.</p>';
 }
 
 function thanksView() {
@@ -300,22 +332,22 @@ function thanksView() {
   var contact = [form.phone, form.email, form.whatsapp].filter(function (v) { return v.trim(); }).join(' \u00b7 ');
   var prices = form.prices.split('\n').map(function (line) { return line.trim(); }).filter(Boolean).join(' \u00b7 ');
   var items = [
-    { label: 'Clinic', value: form.name },
-    { label: 'Type', value: form.type },
-    { label: 'Address', value: form.address },
-    { label: 'Contact', value: contact }
+    { label: 'العيادة', value: form.name },
+    { label: 'النوع', value: form.type },
+    { label: 'العنوان', value: form.address },
+    { label: 'التواصل', value: contact }
   ];
-  if (form.services.trim()) items.push({ label: 'Services', value: form.services });
-  items.push({ label: 'Prices', value: prices });
+  if (form.services.trim()) items.push({ label: 'الخدمات', value: form.services });
+  items.push({ label: 'الأسعار', value: prices });
 
   return '' +
-    '<h1>Thank you, request received</h1>' +
-    '<p class="fact">Demo confirmation</p>' +
-    '<p class="lede">' + esc(form.name) + ' would now be reviewed and listed once we verify the details with you. This is a demo: nothing was saved or sent.</p>' +
-    '<h2>What you submitted</h2>' +
+    '<h1>شكرًا، تم استلام الطلب</h1>' +
+    '<p class="fact">تأكيد تجريبي</p>' +
+    '<p class="lede">كان ' + esc(form.name) + ' سيُراجَع ويُدرَج بعد التحقق من البيانات معك. هذه نسخة تجريبية: لم يُحفظ أو يُرسل شيء.</p>' +
+    '<h2>ما أرسلته</h2>' +
     facts(items) +
-    callout('You stay in control', 'You can ask to be removed or to change your details at any time, and we will do it.') +
-    '<button type="button" class="back" data-go="#/">\u2039 Back to all clinics</button>';
+    callout('القرار يبقى بيدك', 'يمكنك طلب إزالة القائمة أو تعديل بياناتك في أي وقت، وسنفعل ذلك.') +
+    '<button type="button" class="back" data-go="#/">\u2192 كل العيادات</button>';
 }
 
 /* ---------- router ---------- */
@@ -328,25 +360,25 @@ function route() {
     var clinic = clinicBySlug(hash.slice('#/clinic/'.length));
     if (clinic) {
       app.innerHTML = clinicView(clinic);
-      document.title = clinic.name + ' — clinic directory demo';
+      document.title = clinic.name + ' — دليل العيادات (بيانات تجريبية)';
       return;
     }
   }
 
   if (hash === '#/join') {
     app.innerHTML = joinView();
-    document.title = 'Add your clinic, free — clinic directory demo';
+    document.title = 'أضف عيادتك مجانًا — دليل العيادات';
     return;
   }
 
   if (hash === '#/thanks') {
     app.innerHTML = thanksView();
-    document.title = 'Request received — clinic directory demo';
+    document.title = 'تم استلام الطلب — دليل العيادات';
     return;
   }
 
   app.innerHTML = homeView();
-  document.title = 'Find a clinic near you — clinic directory demo';
+  document.title = 'اعثر على عيادة قريبة منك — دليل العيادات بالقاهرة';
 }
 
 function go(hash) {
@@ -420,8 +452,7 @@ document.addEventListener('change', function (event) {
 function claimClinic(slug) {
   var clinic = clinicBySlug(slug);
   if (!clinic) return;
-  var type = clinic.type.replace(' clinic', '');
-  if (CLINIC_TYPES.indexOf(type) === -1) type = 'Other';
+  var type = CLINIC_TYPES.indexOf(clinic.type) === -1 ? 'أخرى' : clinic.type;
   state.join = {
     name: clinic.name,
     type: type,
@@ -486,7 +517,7 @@ function showInstallBar(text, canPrompt) {
   bar.className = 'install-bar';
   bar.innerHTML = '<span>' + esc(text) + '</span>' +
     (canPrompt ? '<button type="button" class="install-btn">\u0625\u0636\u0627\u0641\u0629</button>' : '') +
-    '<button type="button" class="install-close" aria-label="Dismiss">\u00d7</button>';
+    '<button type="button" class="install-close" aria-label="إغلاق">\u00d7</button>';
   document.body.appendChild(bar);
   var close = bar.querySelector('.install-close');
   close.addEventListener('click', function () { bar.remove(); });
@@ -504,7 +535,7 @@ function showInstallBar(text, canPrompt) {
 window.addEventListener('beforeinstallprompt', function (event) {
   event.preventDefault();
   installPrompt = event;
-  showInstallBar('\u0623\u0636\u0641 \u0627\u0644\u062f\u0644\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u2014 \u064a\u0641\u062a\u062d \u0628\u062f\u0648\u0646 \u0627\u062a\u0635\u0627\u0644', true);
+  showInstallBar('أضف الدليل إلى الشاشة الرئيسية — يفتح بدون اتصال', true);
 });
 
 window.addEventListener('appinstalled', function () {
@@ -517,6 +548,6 @@ window.addEventListener('appinstalled', function () {
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (isIOS && !standalone) {
-    showInstallBar('\u0644\u0644\u0625\u0636\u0627\u0641\u0629 \u0639\u0644\u0649 \u0627\u0644\u0622\u064a\u0641\u0648\u0646: \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u062b\u0645 \u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', false);
+    showInstallBar('للإضافة على الآيفون: زر المشاركة ثم إضافة إلى الشاشة الرئيسية', false);
   }
 })();

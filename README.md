@@ -1,54 +1,44 @@
-# Clinic directory demo
+# دليل العيادات — القاهرة (نسخة تجريبية)
 
-A small clinic directory: nearest clinic first, full price lists, direct contact links, in-page booking, and a free listing form for clinics. Plain HTML, CSS and JavaScript. No build step, no dependencies, no tracking.
+دليل عيادات بسيط بالعربية (RTL): أقرب عيادة أولًا، قوائم أسعار كاملة، روابط تواصل مباشرة، حجز من داخل الصفحة، ونموذج إدراج مجاني للعيادات. HTML وCSS وJavaScript فقط. بدون خطوة بناء، بدون مكتبات، بدون تتبّع.
 
-Every clinic, price, phone number and email in it is fictional sample data. The phone numbers are in reserved test ranges and the emails use example.com.
+**بيانات تجريبية فقط.** كل عيادة واسم وسعر ورقم هاتف وبريد في الموقع بيانات وهمية. أرقام الهاتف بصيغة مصرية لكنها نماذج (…000 0001) والبريد يستخدم example.com. لا تُضاف عيادة حقيقية إلا بعد أن تؤكد بياناتها وتوافق على الإدراج.
 
-## Files
+## الملفات
 
-| File | What it is |
+| الملف | ما هو |
 | --- | --- |
-| `index.html` | The page shell. Everything else is rendered into `#app`. |
-| `style.css` | All styles. Palette: ice blue `#eef4f8`, navy ink `#14324a`, accent `#1b6ca8`. |
-| `app.js` | Clinic data, views and routing. |
-| `directory-hero.jpg` | The illustrative map image on the home page (1200x800, about 105 KB). |
+| `index.html` | هيكل الصفحة (lang="ar" dir="rtl"). كل شيء آخر يُرسم داخل `#app`. |
+| `style.css` | كل التنسيقات. الألوان: أزرق فاتح `#eef4f8`، كحلي `#14324a`، لمسة `#1b6ca8`. |
+| `app.js` | بيانات العيادات والواجهات والتوجيه. |
+| `directory-hero.jpg` | الصورة التوضيحية في الصفحة الرئيسية (1200x800). |
 
-All four files must sit in the same folder.
+كل الملفات يجب أن تكون في مجلد واحد.
 
-## Publish on GitHub Pages
+## النشر على GitHub Pages
 
-1. Create a repository and put these four files in the root (or in `/docs`).
-2. Repository Settings, Pages, Source: "Deploy from a branch", branch `main`, folder `/ (root)` or `/docs`.
-3. The site appears at `https://<account>.github.io/<repo>/`.
+1. ضع الملفات في جذر المستودع (أو في `/docs`).
+2. Settings ← Pages ← Source: "Deploy from a branch"، الفرع `main`، المجلد `/ (root)`.
+3. يظهر الموقع على `https://<account>.github.io/<repo>/`.
 
-Nothing else is needed: the routes are hash based (`#/`, `#/clinic/<slug>`, `#/join`, `#/thanks`), so links work on any static host and reload without a 404. The same folder also works on Netlify, Cloudflare Pages, Vercel or any web server.
+لا شيء آخر مطلوب: المسارات هاش (`#/`، `#/clinic/<slug>`، `#/join`، `#/thanks`) فتعمل على أي استضافة ثابتة. المجلد نفسه يعمل على Netlify أو Cloudflare Pages أو أي خادم.
 
-Note that a Pages site is public. The content is demo data only, and the pages say so in several places, but the URL is open to anyone.
+موقع Pages عام: الرابط متاح لأي شخص، والمحتوى بيانات تجريبية فقط، والصفحات تقول ذلك في أكثر من موضع.
 
-## What the form needs to work for real
+## لتشغيل النموذج فعليًا
 
-Everything except receiving submissions already works with no server: field validation ("Still needed: clinic name, address, at least one contact, price list, consent"), the consent checkbox, and the confirmation page.
+كل شيء عدا استلام الطلبات يعمل بدون خادم: التحقق من الحقول («ما زال مطلوبًا: …»)، ومربع الموافقة، وصفحة التأكيد.
 
-A static site cannot store a submission. Sending the clinic's details needs one of these, in order of effort:
+الموقع الثابت لا يستطيع تخزين الطلب. استلام بيانات العيادة يحتاج واحدًا من:
 
-1. **Google Apps Script into a Sheet, with an email alert.** Free, no third party brand on the form. Deploy a small script as a web app (`doPost` writes a row and calls `MailApp.sendEmail`), then post the form to that URL. This matches the plan of a sheet plus an email to the owner.
-2. **A form service.** Formspree, Getform or Basin on a free tier. Fastest to set up; submissions arrive by email and are visible in their dashboard. Free tiers have a monthly limit and the service sees the data.
-3. **A small backend** (Cloudflare Worker, Vercel function, or the VPS) if submissions should go into a database the site can read back later.
+1. **Google Apps Script إلى Sheet مع بريد تنبيه.** مجاني وبدون علامة طرف ثالث على النموذج.
+2. **خدمة نماذج** مثل Formspree أو Getform أو Basin. الأسرع إعدادًا، لكن الخدمة ترى البيانات.
+3. **خادم صغير** (Cloudflare Worker أو دالة Vercel) إذا أردت قاعدة بيانات.
 
-The only code change is the marked block in `submitJoin()` in `app.js`:
+التغيير الوحيد في الكود هو الكتلة المعلَّمة داخل `submitJoin()` في `app.js`.
 
-```js
-fetch('https://your-form-endpoint', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(form)
-}).then(function () { location.hash = '#/thanks'; });
-```
+### يُفضّل إضافته قبل استخدام عيادات حقيقية
 
-Until that is added, the form validates and shows the confirmation but sends nothing, which is what the demo says on the page.
-
-### Worth adding before real clinics use it
-
-- A spam guard on the endpoint (a honeypot field or a shared secret), because a public form gets bot submissions.
-- A real address check, and a "we will confirm your details before listing" step, which the copy already promises.
-- A privacy line naming who holds the submitted details and how to ask for removal.
+- حماية من السبام على نقطة الاستلام (حقل مصيدة أو سر مشترك).
+- تحقق من العنوان، وخطوة «نؤكد بياناتك قبل الإدراج» — والنص الحالي يعد بذلك بالفعل.
+- سطر خصوصية يوضح من يحتفظ بالبيانات وكيف تُطلب الإزالة.
