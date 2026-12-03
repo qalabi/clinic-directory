@@ -521,12 +521,14 @@ function showInstallBar(text, canPrompt) {
     (canPrompt ? '<button type="button" class="install-btn">\u0625\u0636\u0627\u0641\u0629</button>' : '') +
     '<button type="button" class="install-close" aria-label="إغلاق">\u00d7</button>';
   document.body.appendChild(bar);
+  document.body.style.paddingBottom = bar.offsetHeight ? (bar.offsetHeight + 24) + 'px' : '';
   var close = bar.querySelector('.install-close');
-  close.addEventListener('click', function () { bar.remove(); });
+  function dropBar() { bar.remove(); document.body.style.paddingBottom = ''; }
+  close.addEventListener('click', function () { dropBar(); });
   var add = bar.querySelector('.install-btn');
   if (add) {
     add.addEventListener('click', function () {
-      bar.remove();
+      dropBar();
       if (!installPrompt) return;
       installPrompt.prompt();
       installPrompt.userChoice.finally(function () { installPrompt = null; });
@@ -542,7 +544,7 @@ window.addEventListener('beforeinstallprompt', function (event) {
 
 window.addEventListener('appinstalled', function () {
   var bar = document.getElementById('install-bar');
-  if (bar) bar.remove();
+  if (bar) { bar.remove(); document.body.style.paddingBottom = ''; }
 });
 
 // iPhone and iPad have no install prompt: show the one-line instructions instead.
