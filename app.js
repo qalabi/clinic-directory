@@ -7,12 +7,12 @@
  * لا تُضاف أي عيادة حقيقية إلى هذا الملف إلا بعد موافقة العيادة على الإدراج.
  *
  * FORM SUBMISSIONS
- * The join form validates in the browser and then shows a confirmation.
- * Nothing is sent anywhere, because a static site has no server. To collect
- * real submissions, replace the marked block in submitJoin() with a POST to a
- * form endpoint (Formspree, Getform, Basin, or a Google Apps Script web app
- * that writes to a Sheet and emails you). The rest of the form needs no change.
+ * The join form validates in the browser, then POSTs to Web3Forms, which
+ * emails the submission. The thanks page shows only after the POST succeeds.
  */
+
+/* Join form posts to Web3Forms (public key by design; the destination email lives in the Web3Forms account). */
+var FORM_KEY = '8169150d-bd31-4844-a226-1fa0f63580bf';
 
 var AREAS = ['مدينة نصر', 'المعادي', 'التجمع الخامس', 'مصر الجديدة', 'شبرا'];
 
@@ -235,7 +235,8 @@ function homeView() {
     '<p>الإدراج مجاني. أكّد اسم عيادتك وأسعارك وبيانات التواصل، وسيتمكن المرضى القريبون منك من التواصل معك مباشرة. لن تظهر عيادتك قبل أن نراجع بياناتك ونتأكد منها معك.</p>' +
     '<button type="button" class="btn" data-go="#/join" data-fresh="1">أضف عيادتك مجانًا</button>' +
     callout('نسخة تجريبية', 'هذه نسخة عرض ببيانات وهمية. في الدليل الحقيقي لا تظهر العيادة إلا بعد أن تؤكد قائمة أسعارها وتوافق على الإدراج، وتُحذف العيادات التي لا ترد أو ترفض الإدراج.', 'warn') +
-    '<p class="closing">دليل تجريبي أُعدّ للمراجعة. لا توجد بيانات عيادات حقيقية، ولا يُرسل أو يُحجز شيء من هذه الصفحة.</p>' +
+    '<p class="closing">دليل تجريبي أُعدّ للمراجعة. لا توجد بيانات عيادات حقيقية، ولا يُحجز شيء من هذه الصفحة. نموذج «أضف عيادتك» وحده حقيقي ويصلنا بالبريد.</p>' +
+    '<p class="closing"><a href="https://qalabi.github.io/clinic-directory-world/">الدليل العالمي</a> \u00b7 <a href="https://qalabi.github.io/clinic-directory-arab/">الدول العربية</a></p>' +
     '<p class="closing">للتواصل: استخدم نموذج <a href="#/join">«أضف عيادتك مجانًا»</a> في الصفحة الرئيسية.</p>';
 }
 
@@ -267,11 +268,7 @@ function clinicView(clinic) {
       return '<div class="row"><span>' + esc(price.service) + '</span><span>' + esc(price.price) + '</span></div>';
     }).join('') + '</div>' +
     '<p class="caption">أسعار تجريبية بالجنيه المصري. في الدليل الحقيقي تؤكدها العيادة بنفسها.</p>' +
-    '<div class="cta">' +
-      '<a class="btn secondary" href="mailto:' + esc(clinic.email) + '">بريد إلكتروني</a>' +
-      '<a class="btn secondary" href="https://wa.me/' + esc(digits(clinic.whatsapp)) + '">واتساب</a>' +
-      '<a class="btn secondary" href="tel:' + esc(tel(clinic.phone)) + '">اتصال</a>' +
-    '</div>' +
+    '<p class="caption">أزرار الاتصال معطّلة في هذه النسخة التجريبية: الأرقام وهمية، ولا يجوز أن توصل الضغطة الواحدة بشخص حقيقي.</p>' +
     '<h2>احجز موعدًا</h2>' +
     '<div class="booking">' +
       chips('الخدمة', clinic.prices.map(function (p) { return p.service; }), service, 'service') +
@@ -324,8 +321,9 @@ function joinView() {
     (form.tried && missing.length
       ? callout('ما زال مطلوبًا', missing.join('، ') + '.', 'warn')
       : '') +
-    '<button type="button" class="btn" data-submit-join="1">أرسل بيانات عيادتي</button>' +
-    '<p class="closing">نموذج تجريبي: لا يُحفظ أو يُرسل شيء من هذه الصفحة.</p>';
+    (state.sendError ? callout('تعذر الإرسال', 'لم يصل الطلب. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.', 'warn') : '') +
+    '<button type="button" class="btn" data-submit-join="1"' + (state.sending ? ' disabled' : '') + '>' + (state.sending ? 'جارٍ الإرسال...' : 'أرسل بيانات عيادتي') + '</button>' +
+    '<p class="closing">القوائم في هذا الدليل تجريبية، لكن هذا النموذج حقيقي: بياناتك تصلنا بالبريد ولا تظهر قبل أن نراجعها معك.</p>';
 }
 
 function thanksView() {
@@ -343,8 +341,8 @@ function thanksView() {
 
   return '' +
     '<h1>شكرًا، تم استلام الطلب</h1>' +
-    '<p class="fact">تأكيد تجريبي</p>' +
-    '<p class="lede">كان ' + esc(form.name) + ' سيُراجَع ويُدرَج بعد التحقق من البيانات معك. هذه نسخة تجريبية: لم يُحفظ أو يُرسل شيء.</p>' +
+    '<p class="fact">تم الإرسال</p>' +
+    '<p class="lede">وصلنا طلب ' + esc(form.name) + '. سنراجع البيانات ونتواصل معك قبل أن تظهر العيادة في الدليل.</p>' +
     '<h2>ما أرسلته</h2>' +
     facts(items) +
     callout('القرار يبقى بيدك', 'يمكنك طلب إزالة القائمة أو تعديل بياناتك في أي وقت، وسنفعل ذلك.') +
@@ -482,16 +480,19 @@ function submitJoin() {
     return;
   }
 
-  /* ---- replace this block to receive real submissions -------------------
-   * fetch('https://your-form-endpoint', {
-   *   method: 'POST',
-   *   headers: { 'Content-Type': 'application/json' },
-   *   body: JSON.stringify(form)
-   * }).then(function () { location.hash = '#/thanks'; });
-   * ---------------------------------------------------------------------- */
-
-  state.submitted = JSON.parse(JSON.stringify(form));
-  go('#/thanks');
+  if (state.sending) return;
+  state.sending = true; state.sendError = false; route();
+  var body = { access_key: FORM_KEY, subject: 'New clinic listing request (Cairo site): ' + form.name, from_name: 'Clinic directory Cairo',
+    name: form.name, type: form.type, address: form.address, phone: form.phone, email: form.email, whatsapp: form.whatsapp,
+    services: form.services, prices: form.prices, consent: 'yes', page_language: 'ar', botcheck: '' };
+  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      state.sending = false;
+      if (j && j.success) { state.submitted = JSON.parse(JSON.stringify(form)); go('#/thanks'); }
+      else { state.sendError = true; route(); }
+    })
+    .catch(function () { state.sending = false; state.sendError = true; route(); });
 }
 
 window.addEventListener('hashchange', function () {
